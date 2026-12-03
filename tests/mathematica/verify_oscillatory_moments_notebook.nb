@@ -1,0 +1,627 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     23723,        619]
+NotebookOptionsPosition[     19978,        554]
+NotebookOutlinePosition[     20376,        570]
+CellTagsIndexPosition[     20333,        567]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+Modified moments of the oscillatory kernels: high-precision verification \
+(Mathematica)\
+\>", "Title",ExpressionUUID->"126ed8b1-e4a2-4e0c-8dd7-9bb163800241"],
+
+Cell["\<\
+Companion of the paper \"De la Vallee Poussin type approximation for solving \
+some Fredholm integral equations\" (Section 5.3). Same check as \
+tests/python/verify_oscillatory_moments_mp.ipynb.\
+\>", "Text",ExpressionUUID->"c521a16f-8ae3-4ffc-abda-7a7d5cb5c39e"],
+
+Cell["\<\
+All the code is in the package file verify_oscillatory_moments.wl, which must \
+be in the same folder as this (saved) notebook; the notebook only loads it \
+and runs the tests.\
+\>", "Text",ExpressionUUID->"3c1201a8-5564-4efe-8c7d-b6b789ec0162"],
+
+Cell["\<\
+We check the moments M_k = Integrate[ChebyshevT[k,x] Exp[I om x] (1-x)^rho \
+(1+x)^sigma, {x,-1,1}], computed by the closed-form initial values M_0, M_1 \
+and the five-term recurrence used in mom_oscillatory_cheb.m. (1) The \
+recurrence in 60 digits is compared with a direct high-precision quadrature \
+(NIntegrate, working precision 40, precision goal 32). (2) The recurrence in \
+double precision is compared with the 60-digit one, for the moments of the \
+orthonormal Chebyshev polynomials, as in the MATLAB code. The parameters rho, \
+sigma must be exact rational numbers; the case omega=1500 may take several \
+minutes.\
+\>", "Text",ExpressionUUID->"2349df21-869f-4b81-bd73-398fbca36b18"],
+
+Cell[CellGroupData[{
+
+Cell["Load the package", "Section",ExpressionUUID->"429df9dc-9be1-43be-a278-ca6214bd84e2"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+SetDirectory[\"/Users/domenico/Documents/MATLAB/VP-FIE/tests/mathematica\"]\
+\>", "Input",
+ CellChangeTimes->{{4.005279136829301*^9, 4.005279138471376*^9}, {
+   4.005279203137519*^9, 4.005279209434023*^9}, {4.005279316928343*^9, 
+   4.0052793210233927`*^9}, 4.00530833584328*^9},
+ CellLabel->"In[1]:=",ExpressionUUID->"0df2f540-5086-455c-8b61-396423afb859"],
+
+Cell[BoxData["\<\"/Users/domenico/Documents/MATLAB/VP-FIE/tests/mathematica\"\
+\>"], "Output",
+ CellChangeTimes->{4.005279169993063*^9, 4.005279210405315*^9, 
+  4.0052793241805887`*^9, 4.005308370950865*^9},
+ CellLabel->"Out[1]=",ExpressionUUID->"e8469ae7-a392-48ff-ac87-73678d530d9c"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"<<", " ", "verify_oscillatory_moments.wl"}]], "Input",
+ CellChangeTimes->{{4.005279213111277*^9, 4.005279238434875*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"a77b4333-e865-432d-9567-0f6f7f1016c6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Run the test cases", "Section",ExpressionUUID->"4143a026-11b9-4d18-8041-26f858260151"],
+
+Cell[CellGroupData[{
+
+Cell["verifyOscillatoryMoments[]", "Input",
+ CellLabel->"In[3]:=",ExpressionUUID->"e458da6b-746c-4ea7-910f-5ab4f3d05ff3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"omega = \"\>", "\[InvisibleSpace]", "25", 
+   "\[InvisibleSpace]", "\<\", rho = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", 
+    FractionBox["1", "2"]}], "\[InvisibleSpace]", "\<\", sigma = \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"-", 
+    FractionBox["1", "2"]}], "\[InvisibleSpace]", "\<\":\"\>"}],
+  SequenceForm["omega = ", 25, ", rho = ", 
+   Rational[-1, 2], ", sigma = ", 
+   Rational[-1, 2], ":"],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390479518*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"2108e955-0761-448b-84cd-428d9e5ac1a7"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"   60-digit recurrence vs quadrature (k in \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "1", ",", "2", ",", "3", ",", "10", ",", "40"}], "}"}], 
+   "\[InvisibleSpace]", "\<\"): \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"2.6\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-56\"\>"]}],
+      ShowStringCharacters->False],
+     2.621939913714181*^-56,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm[
+  "   60-digit recurrence vs quadrature (k in ", {0, 1, 2, 3, 10, 40}, "): ", 
+   
+   ScientificForm[2.621939913714181*^-56, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390480545*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"d197c08e-fc8d-4dcc-a510-3d5839b0581d"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"   double vs 60-digit recurrence, first four moments (absolute \
+error / largest of them): \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"1.8\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-16\"\>"]}],
+      ShowStringCharacters->False],
+     1.766709307245687*^-16,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm[
+  "   double vs 60-digit recurrence, first four moments (absolute error / \
+largest of them): ", 
+   ScientificForm[1.766709307245687*^-16, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390481395*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"cf423e90-ecc7-4374-a074-2d85b923d273"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "8", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"2.2\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-16\"\>"]}],
+      ShowStringCharacters->False],
+     2.22056325392798*^-16,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 8, ": error relative to max|M_k| = ", 
+   ScientificForm[2.22056325392798*^-16, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390481872*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"0d1c1c20-6b81-464f-a85e-8d1a8525c4fa"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "25", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"5.3\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-16\"\>"]}],
+      ShowStringCharacters->False],
+     5.281339630963844*^-16,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 25, ": error relative to max|M_k| = ", 
+   ScientificForm[5.281339630963844*^-16, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.00530839048236*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"70175898-bc6c-4ee2-a1f6-e79416c4a0dc"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "40", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"1.6\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-12\"\>"]}],
+      ShowStringCharacters->False],
+     1.5607052081298237`*^-12,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 40, ": error relative to max|M_k| = ", 
+   ScientificForm[1.5607052081298237`*^-12, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390482839*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"c8bd8e1e-f90c-4480-b547-b3988265cfac"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"omega = \"\>", "\[InvisibleSpace]", "25", 
+   "\[InvisibleSpace]", "\<\", rho = \"\>", "\[InvisibleSpace]", 
+   RowBox[{"-", 
+    FractionBox["3", "10"]}], "\[InvisibleSpace]", "\<\", sigma = \"\>", 
+   "\[InvisibleSpace]", 
+   FractionBox["4", "5"], "\[InvisibleSpace]", "\<\":\"\>"}],
+  SequenceForm["omega = ", 25, ", rho = ", 
+   Rational[-3, 10], ", sigma = ", 
+   Rational[4, 5], ":"],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390874084*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"30948f1f-9edf-49f3-83de-a97de3206b37"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"   60-digit recurrence vs quadrature (k in \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "1", ",", "2", ",", "3", ",", "10", ",", "40"}], "}"}], 
+   "\[InvisibleSpace]", "\<\"): \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"7.7\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-56\"\>"]}],
+      ShowStringCharacters->False],
+     7.701633574186371*^-56,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm[
+  "   60-digit recurrence vs quadrature (k in ", {0, 1, 2, 3, 10, 40}, "): ", 
+   
+   ScientificForm[7.701633574186371*^-56, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390874763*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"112b55ea-8004-4b7a-aa72-6fb20d0c4e50"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"   double vs 60-digit recurrence, first four moments (absolute \
+error / largest of them): \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"1.6\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-16\"\>"]}],
+      ShowStringCharacters->False],
+     1.6128199619657227`*^-16,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm[
+  "   double vs 60-digit recurrence, first four moments (absolute error / \
+largest of them): ", 
+   ScientificForm[1.6128199619657227`*^-16, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390875257*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"4e33f6c4-d41c-40bd-b2b7-19de406e66d2"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "8", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"3.3\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-16\"\>"]}],
+      ShowStringCharacters->False],
+     3.30595347602894*^-16,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 8, ": error relative to max|M_k| = ", 
+   ScientificForm[3.30595347602894*^-16, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.0053083908757267`*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"cb5bf255-2798-435a-b563-1b86ff26970f"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "25", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"1.1\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-14\"\>"]}],
+      ShowStringCharacters->False],
+     1.0778541146591053`*^-14,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 25, ": error relative to max|M_k| = ", 
+   ScientificForm[1.0778541146591053`*^-14, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.0053083908761873`*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"881e42a8-ffd5-406f-aecb-d0c39720dc8f"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "40", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"5.9\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-10\"\>"]}],
+      ShowStringCharacters->False],
+     5.872995445059354*^-10,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 40, ": error relative to max|M_k| = ", 
+   ScientificForm[5.872995445059354*^-10, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308390876639*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"6dc60feb-27cc-4ad8-9a15-146d626c5a0a"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"omega = \"\>", "\[InvisibleSpace]", "1500", 
+   "\[InvisibleSpace]", "\<\", rho = \"\>", "\[InvisibleSpace]", 
+   FractionBox["2", "3"], "\[InvisibleSpace]", "\<\", sigma = \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"-", 
+    FractionBox["2", "3"]}], "\[InvisibleSpace]", "\<\":\"\>"}],
+  SequenceForm["omega = ", 1500, ", rho = ", 
+   Rational[2, 3], ", sigma = ", 
+   Rational[-2, 3], ":"],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308397358775*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"8f2789b9-58a4-4f8a-960c-1549161c2024"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"   60-digit recurrence vs quadrature (k in \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "1", ",", "2", ",", "3", ",", "10", ",", "40"}], "}"}], 
+   "\[InvisibleSpace]", "\<\"): \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"3.\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-55\"\>"]}],
+      ShowStringCharacters->False],
+     2.953609845811803*^-55,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm[
+  "   60-digit recurrence vs quadrature (k in ", {0, 1, 2, 3, 10, 40}, "): ", 
+   
+   ScientificForm[2.953609845811803*^-55, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308397359427*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"096d794d-9a25-49eb-94e7-9a13779ff9a2"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"   double vs 60-digit recurrence, first four moments (absolute \
+error / largest of them): \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"1.3\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-16\"\>"]}],
+      ShowStringCharacters->False],
+     1.3242489170540227`*^-16,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm[
+  "   double vs 60-digit recurrence, first four moments (absolute error / \
+largest of them): ", 
+   ScientificForm[1.3242489170540227`*^-16, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308397359921*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"f090c3df-d5ff-4274-81c1-37872f8fbac8"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "40", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"1.5\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-14\"\>"]}],
+      ShowStringCharacters->False],
+     1.47975558298866*^-14,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 40, ": error relative to max|M_k| = ", 
+   ScientificForm[1.47975558298866*^-14, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308397360385*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"0f324627-b36a-47e2-9678-352ff64e58b9"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "200", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"2.4\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-13\"\>"]}],
+      ShowStringCharacters->False],
+     2.3751078994362377`*^-13,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 200, ": error relative to max|M_k| = ", 
+   ScientificForm[2.3751078994362377`*^-13, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.0053083973608313`*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"137ec3a3-3f0f-45eb-8eb3-ba6bc5e78dc2"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"      degrees 0..\"\>", "\[InvisibleSpace]", "600", 
+   "\[InvisibleSpace]", "\<\": error relative to max|M_k| = \"\>", 
+   "\[InvisibleSpace]", 
+   TagBox[
+    InterpretationBox[
+     StyleBox[
+      RowBox[{"\<\"3.1\"\>", "\[Times]", 
+       SuperscriptBox["10", "\<\"-12\"\>"]}],
+      ShowStringCharacters->False],
+     3.1441936552361428`*^-12,
+     AutoDelete->True],
+    ScientificForm[#, 2]& ]}],
+  SequenceForm["      degrees 0..", 600, ": error relative to max|M_k| = ", 
+   ScientificForm[3.1441936552361428`*^-12, 2]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0052792640455236`*^9, 4.005308397361269*^9},
+ CellLabel->
+  "During evaluation of \
+In[3]:=",ExpressionUUID->"fb5ffc98-0b24-4e4d-9a04-b50f08706b04"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["A single case", "Section",ExpressionUUID->"34f7fb25-eae1-4634-bbd4-60c122ef2561"],
+
+Cell["\<\
+verifyCase[rho, sigma, om, Ks, ks] returns an Association with the errors: Ks \
+are the maximum degrees for the double precision comparison, ks the degrees \
+compared with the quadrature.\
+\>", "Text",ExpressionUUID->"0eceed72-d1b1-4141-9d57-949bee3e0200"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+verifyCase[2/3, -2/3, 1500, {40, 200, 600}, {0, 1, 2, 3, 10, 40}]\
+\>", "Input",
+ CellLabel->"In[4]:=",ExpressionUUID->"d53b5160-b7f3-4549-b280-9258cd326874"],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"omega\"\>", "\[Rule]", "1500"}], ",", 
+   RowBox[{"\<\"rho\"\>", "\[Rule]", 
+    FractionBox["2", "3"]}], ",", 
+   RowBox[{"\<\"sigma\"\>", "\[Rule]", 
+    RowBox[{"-", 
+     FractionBox["2", "3"]}]}], ",", 
+   RowBox[{"\<\"ks\"\>", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", "1", ",", "2", ",", "3", ",", "10", ",", "40"}], 
+     "}"}]}], ",", 
+   RowBox[{"\<\"quadrature\"\>", "\[Rule]", 
+    "2.953609845811803235659309826603721361559388517494752856494519`45.\
+23231429433526*^-55"}], ",", 
+   RowBox[{"\<\"firstFour\"\>", "\[Rule]", "1.3242489170540227`*^-16"}], ",", 
+   
+   RowBox[{"\<\"profile\"\>", "\[Rule]", 
+    RowBox[{"\[LeftAssociation]", 
+     RowBox[{
+      RowBox[{"40", "\[Rule]", "1.47975558298866`*^-14"}], ",", 
+      RowBox[{"200", "\[Rule]", "2.3751078994362377`*^-13"}], ",", 
+      RowBox[{"600", "\[Rule]", "3.1441936552361428`*^-12"}]}], 
+     "\[RightAssociation]"}]}]}], "\[RightAssociation]"}]], "Output",
+ CellChangeTimes->{4.0052792852285624`*^9, 4.005308412562216*^9},
+ CellLabel->"Out[4]=",ExpressionUUID->"850fa2c6-5d5e-4bc3-8b22-14ecdd62d506"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Interpretation", "Section",ExpressionUUID->"e0fedc1b-7ae4-4e65-840a-596cc989cdb7"],
+
+Cell["\<\
+The differences of about 1e-55 in the comparison with the quadrature are \
+differences of the stored values; the accuracy guaranteed by the quadrature \
+is the requested precision goal (32 digits). The first four moments, which \
+start the recurrence, are accurate to machine precision. For degrees up to \
+about omega the error stays between 1e-16 and 1e-12; beyond omega the forward \
+recurrence loses accuracy (omega=25, degrees up to 40), which is why degrees \
+n <~ |omega| are recommended. The values agree, within the same orders of \
+magnitude, with the MATLAB test tests/test_oscillatory_moments_vpa.m (50 \
+digits) and with the Python notebook.\
+\>", "Text",ExpressionUUID->"425b2843-c0c2-4236-8c3e-95317a955241"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1000, 800},
+WindowMargins->{{Automatic, 165}, {14, Automatic}},
+FrontEndVersion->"13.0 for Mac OS X ARM (64-bit) (December 2, 2021)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"1cc9300b-5b15-43f0-96fe-74ba26f2a360"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 168, 3, 160, "Title",ExpressionUUID->"126ed8b1-e4a2-4e0c-8dd7-9bb163800241"],
+Cell[751, 27, 273, 4, 58, "Text",ExpressionUUID->"c521a16f-8ae3-4ffc-abda-7a7d5cb5c39e"],
+Cell[1027, 33, 255, 4, 58, "Text",ExpressionUUID->"3c1201a8-5564-4efe-8c7d-b6b789ec0162"],
+Cell[1285, 39, 704, 10, 127, "Text",ExpressionUUID->"2349df21-869f-4b81-bd73-398fbca36b18"],
+Cell[CellGroupData[{
+Cell[2014, 53, 90, 0, 67, "Section",ExpressionUUID->"429df9dc-9be1-43be-a278-ca6214bd84e2"],
+Cell[CellGroupData[{
+Cell[2129, 57, 367, 6, 30, "Input",ExpressionUUID->"0df2f540-5086-455c-8b61-396423afb859"],
+Cell[2499, 65, 285, 4, 34, "Output",ExpressionUUID->"e8469ae7-a392-48ff-ac87-73678d530d9c"]
+}, Open  ]],
+Cell[2799, 72, 222, 3, 30, "Input",ExpressionUUID->"a77b4333-e865-432d-9567-0f6f7f1016c6"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3058, 80, 92, 0, 67, "Section",ExpressionUUID->"4143a026-11b9-4d18-8041-26f858260151"],
+Cell[CellGroupData[{
+Cell[3175, 84, 121, 1, 30, "Input",ExpressionUUID->"e458da6b-746c-4ea7-910f-5ab4f3d05ff3"],
+Cell[CellGroupData[{
+Cell[3321, 89, 659, 16, 39, "Print",ExpressionUUID->"2108e955-0761-448b-84cd-428d9e5ac1a7"],
+Cell[3983, 107, 884, 24, 25, "Print",ExpressionUUID->"d197c08e-fc8d-4dcc-a510-3d5839b0581d"],
+Cell[4870, 133, 786, 21, 25, "Print",ExpressionUUID->"cf423e90-ecc7-4374-a074-2d85b923d273"],
+Cell[5659, 156, 769, 20, 25, "Print",ExpressionUUID->"0d1c1c20-6b81-464f-a85e-8d1a8525c4fa"],
+Cell[6431, 178, 772, 20, 25, "Print",ExpressionUUID->"70175898-bc6c-4ee2-a1f6-e79416c4a0dc"],
+Cell[7206, 200, 777, 20, 25, "Print",ExpressionUUID->"c8bd8e1e-f90c-4480-b547-b3988265cfac"],
+Cell[7986, 222, 640, 15, 39, "Print",ExpressionUUID->"30948f1f-9edf-49f3-83de-a97de3206b37"],
+Cell[8629, 239, 884, 24, 25, "Print",ExpressionUUID->"112b55ea-8004-4b7a-aa72-6fb20d0c4e50"],
+Cell[9516, 265, 790, 21, 25, "Print",ExpressionUUID->"4e33f6c4-d41c-40bd-b2b7-19de406e66d2"],
+Cell[10309, 288, 771, 20, 25, "Print",ExpressionUUID->"cb5bf255-2798-435a-b563-1b86ff26970f"],
+Cell[11083, 310, 779, 20, 25, "Print",ExpressionUUID->"881e42a8-ffd5-406f-aecb-d0c39720dc8f"],
+Cell[11865, 332, 773, 20, 25, "Print",ExpressionUUID->"6dc60feb-27cc-4ad8-9a15-146d626c5a0a"],
+Cell[12641, 354, 642, 15, 39, "Print",ExpressionUUID->"8f2789b9-58a4-4f8a-960c-1549161c2024"],
+Cell[13286, 371, 883, 24, 25, "Print",ExpressionUUID->"096d794d-9a25-49eb-94e7-9a13779ff9a2"],
+Cell[14172, 397, 790, 21, 25, "Print",ExpressionUUID->"f090c3df-d5ff-4274-81c1-37872f8fbac8"],
+Cell[14965, 420, 771, 20, 25, "Print",ExpressionUUID->"0f324627-b36a-47e2-9678-352ff64e58b9"],
+Cell[15739, 442, 781, 20, 25, "Print",ExpressionUUID->"137ec3a3-3f0f-45eb-8eb3-ba6bc5e78dc2"],
+Cell[16523, 464, 779, 20, 25, "Print",ExpressionUUID->"fb5ffc98-0b24-4e4d-9a04-b50f08706b04"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17363, 491, 87, 0, 67, "Section",ExpressionUUID->"34f7fb25-eae1-4634-bbd4-60c122ef2561"],
+Cell[17453, 493, 266, 4, 58, "Text",ExpressionUUID->"0eceed72-d1b1-4141-9d57-949bee3e0200"],
+Cell[CellGroupData[{
+Cell[17744, 501, 168, 3, 30, "Input",ExpressionUUID->"d53b5160-b7f3-4549-b280-9258cd326874"],
+Cell[17915, 506, 1162, 26, 126, "Output",ExpressionUUID->"850fa2c6-5d5e-4bc3-8b22-14ecdd62d506"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19126, 538, 88, 0, 67, "Section",ExpressionUUID->"e0fedc1b-7ae4-4e65-840a-596cc989cdb7"],
+Cell[19217, 540, 733, 10, 127, "Text",ExpressionUUID->"425b2843-c0c2-4236-8c3e-95317a955241"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
