@@ -89,7 +89,8 @@ examples with known solution.
   limited by the quadrature (about 1e-12).
 * `tests/test_oscillatory_moments_vpa.m`: rounding error of the double precision moments with respect to the same recurrence in
   50-digit arithmetic (Symbolic Math Toolbox).
-* `tests/mathematica/verify_oscillatory_moments.wl` (Mathematica): the same check as the Python script below, translated to the Wolfram Language.
+* Notebooks with the code and the results: `tests/python/verify_oscillatory_moments_nootebook.ipynb` (Python, executed, with error-versus-degree plots and a table comparing MATLAB, Mathematica and Python) and `tests/mathematica/verify_oscillatory_moments_notebook.nb` (Mathematica: it loads the package `verify_oscillatory_moments.wl` from the same folder and runs the tests; the output obtained is saved in it).
+* `tests/mathematica/verify_oscillatory_moments.wl` (Mathematica): the same check as the Python script below, written as a Wolfram Language package (`Get[...]` loads the functions without running anything; `wolframscript -file` runs the test cases).
 * `tests/python/verify_oscillatory_moments_mp.py` (Python, mpmath): the initial values and the recurrence in 60 digits are validated
   against a direct 32-digit quadrature of the integrals, for symmetric and nonsymmetric Jacobi weights.
 
@@ -113,4 +114,4 @@ Reference outputs are listed in `docs/residual_results.md`.
 
 ## License
 
-MIT
+This project is released under the MIT License. See the LICENSE file for details.
