@@ -94,7 +94,7 @@ examples with known solution.
 * `tests/python/verify_oscillatory_moments_mp.py` (Python, mpmath): the initial values and the recurrence in 60 digits are validated
   against a direct 32-digit quadrature of the integrals, for symmetric and nonsymmetric Jacobi weights.
 
-Reference outputs are listed in `docs/residual_results.md`.
+Reference outputs are listed into the file `docs/residual_results.md`.
 
 ## Reproducibility notes
 
